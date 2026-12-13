@@ -1,3 +1,4 @@
+// inspired by https://jimeng.jianying.com/W
 (() => {
   const gallery = document.querySelector(".gallery");
   if (!gallery || window.location.protocol === "file:") return;
@@ -188,4 +189,3 @@
   window.addEventListener("resize", requestGalleryFrame);
   requestGalleryFrame();
 })();
-console.log("123");
