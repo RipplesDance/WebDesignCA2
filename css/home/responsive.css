@@ -112,6 +112,21 @@
     width: 5rem;
     height: 3rem;
   }
+
+  .faq {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding: 3rem 1rem;
+  }
+
+  .faq-intro img {
+    flex: none;
+    height: 17rem;
+  }
+
+  .faq-copy h2 {
+    font-size: 2rem;
+  }
 }
 
 @media screen and (max-width: 480px) {

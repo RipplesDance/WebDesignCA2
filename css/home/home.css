@@ -24,12 +24,24 @@
   width: 100%;
   height: 100%;
   background-color: #e1d6c9;
+  background-position: center;
 }
 
 .coffee-img {
   background-image: url("../../res/index/hero-home.jpg");
-  background-size: cover;
   background-position: center 72%;
+}
+
+.about-img {
+  background-image: url("../../res/index/patrick-langwallner-Kt1Mk1BrqdU-unsplash.jpg");
+}
+
+.roast-img {
+  background-image: url("../../res/index/tamas-pap-RJPrJQXlmng-unsplash.jpg");
+}
+
+.contact-img {
+  background-image: url("../../res/contact/contact-cover.jpg");
 }
 
 .hero {
