@@ -1,0 +1,61 @@
+@media screen and (max-width: 900px) {
+  .about-hero-container {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .about-hero-container img,
+  .story-copy {
+    width: 100%;
+  }
+
+  .about-hero-container img {
+    height: 24rem;
+  }
+
+  .story-copy {
+    padding: 2rem 1.5rem;
+  }
+}
+
+@media screen and (max-width: 700px) {
+  .about-hero-container img {
+    height: 18rem;
+  }
+
+  .story-copy,
+  .timeline {
+    padding: 2rem 1rem;
+  }
+
+  .timeline h2 {
+    font-size: 2rem;
+  }
+
+  .milestones {
+    gap: 1.25rem;
+  }
+
+  .milestones::before {
+    left: 1.25rem;
+  }
+
+  .milestones li {
+    grid-template-columns: 2.5rem 1fr;
+    gap: 0.75rem;
+  }
+
+  .milestones time {
+    grid-column: 1;
+  }
+
+  .milestone-card,
+  .milestones li:nth-child(even) .milestone-card {
+    grid-column: 2;
+  }
+
+  .milestone-card img {
+    width: 6rem;
+    height: 5rem;
+  }
+}
