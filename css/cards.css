@@ -1,0 +1,322 @@
+/*
+    Web Design CA2
+    Project Title: Hidden bean(Group Project)
+    Student Name: Jihye Kim
+    Student Number: 26105110
+    Due Date: 6 December 2026, 23:55
+*/
+
+/* Brand color palette */
+:root {
+    --brand-brown: #4C3326;
+    --brand-brown-dark: #38241A;
+    --brand-cream: #FFFCF5;
+    --brand-blue: #2568B9;
+    --footer-bg: #313131;
+    --footer-text:#6E6E6E;
+}
+
+/* Global typography & colors */
+body {
+    font-family: 'Inter', sans-serif;
+    color: var(--brand-brown);
+    background-color: var(--brand-cream);
+}
+
+h1, h2 {
+    font-family: 'Playfair Display', serif;
+}
+
+/* Header & Navigation */
+.header-logo-img {
+    height: 60px;
+    width: auto;
+    display: block;
+}
+
+.navbar-nav .nav-link {
+    color: var(--brand-brown);
+    opacity: 0.75;
+    font-size: 0.95rem;
+}
+
+.navbar-nav .nav-link.active,
+.navbar-nav .nav-link:hover {
+    color: var(--brand-brown);
+    opacity: 1;
+    font-weight: 600;
+}
+
+/* Stamp card Banner */
+.stamp-section {
+    min-height: 400px;
+    background: linear-gradient(rgba(38, 24, 15, 0.35), rgba(38, 24, 15, 0.35)),
+                url('../images/coffee-bg.jpg') center/cover no-repeat;
+    background-color: var(--brand-brown);
+    padding: 80px 20px;            
+}
+
+.stamp-title {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.stamp-subtitle {
+    font-size: 0.95rem;
+    color: var(--brand-cream);
+    opacity: 0.9;
+    max-width: none;
+    margin: 0 auto;
+}
+
+/* Reserved area for the stamp card design */
+.stamp-card-placeholder {
+    max-width: 460px;
+    height: 180px;
+    border: 1px dashed rgba(255,252, 245, 0.5);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--brand-cream);
+    font-size: 0.9rem;
+}
+
+/* Stamp card section */
+.stamp-card-wrapper {
+    max-width: 460px;
+}
+
+.stamp-card-img {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.35);
+    display: block;
+}
+
+/* Gift card section */
+.gift-section {
+    background-color: var(--brand-cream);
+}
+
+.gift-heading {
+    font-size: 3rem;
+    color: var(--brand-brown);
+    font-weight: 400;
+}
+
+.gift-description {
+    font-size: 0.95rem;
+    line-height: 1.75;
+    color: var(--brand-brown);
+}
+
+.gift-image-wrapper {
+    width: 100%;
+    max-width: 500px;
+    aspect-ratio: 1/ 1;
+    margin-left: auto;
+    margin-right: 0;
+    background: url('../images/gift-bg.jpg') center/cover no-repeat;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.gift-card-img {
+    max-width: 420px;
+    width: 100%;
+    border-radius: 4px;
+    background-color: var(--brand-blue);
+}
+
+/* Custom brand button (Overrides Bootstrap default buttons) */
+.btn-brand {
+    background-color: var(--brand-brown);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 4px;
+    padding: 12px 48px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: background-color 0.2s ease;
+}
+
+.btn-brand:hover {
+    background-color: var(--brand-brown-dark);
+    color: #FFFFFF;
+}
+
+/* Custom modal styling */
+.custom-modal-box {
+    background-color: var(--brand-cream);
+    border: none;
+    border-radius: 2px;
+    position: relative;
+}
+
+.modal-close-btn {
+    position: absolute;
+    top: 16px;
+    right: 20px;
+    z-index: 10;
+    background: none;
+    border: none;
+    color: var(--brand-brown);
+    font-size: 1.8rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.modal-title-serif {
+    font-size: 2rem;
+    color: var(--brand-brown);
+    margin-bottom: 4px;
+}
+
+.required-note {
+    font-size: 0.75rem;
+    color: var(--brand-brown);
+    opacity: 0.75;
+}
+
+/* Payement modal fixed height & inner scroll */
+.payment-modal-dialog .modal-content {
+    height: 100%;
+}
+
+.payment-modal-body {
+    overflow-y: auto;
+    height: 100%;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(76, 51, 38, 0.35) transparent;
+}
+
+.field-label {
+    font-size: 0.85rem;
+    color: var(--brand-brown);
+    margin-bottom: 4px;
+}
+
+/* Amount selection buttons (€10, €40, €80, €100) */
+.amount-btn {
+    flex: 1;
+    background-color: transparent;
+    border: 1px solid var(--brand-brown);
+    border-radius: 4px;
+    padding: 8px 0;
+    font-size: 0.85rem;
+    color: var(--brand-brown);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.amount-btn:hover,
+.amount-btn.active {
+    background-color: var(--brand-brown);
+    color: #FFFFFF;
+}
+
+/* Underline inputs (Customising Bootstrap .form-control) */
+.underline-input {
+    background-color: transparent;
+    border: none;
+    border-bottom: 1px solid var(--brand-brown);
+    border-radius: 0;
+    padding: 6px 2px;
+    font-size: 0.9rem;
+    color: var(--brand-brown);
+}
+
+.underline-input:focus {
+    background-color: transparent;
+    box-shadow: none;
+    border-bottom: 2px solid var(--brand-brown);
+}
+
+/* Boxed select & textarea */
+.boxed-select,
+.boxed-textarea {
+    background-color: transparent;
+    border: 1px solid var(--brand-brown);
+    border-radius: 4px;
+    font-size: 0.85rem;
+    color: var(--brand-brown);
+}
+
+.boxed-select:focus,
+.boxed-textarea:focus {
+    background-color: transparent;
+    box-shadow: none;
+    border-color: var(--brand-blue);
+}
+
+/* Validation error & character counter */
+.error-text {
+    display: block;
+    color: #D9534F;
+    font-size: 0.75rem;
+    margin-top: 4px;
+    min-height: 16px;
+}
+
+.char-counter {
+    color: #D9534F;
+    font-size: 0.75rem;
+}
+
+.total-price-text {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--brand-brown);
+}
+
+/* Footer */
+.site-footer {
+    background-color: var(--footer-bg);
+    color: var(--footer-text);
+    font-size: 0.85rem;
+}
+
+.footer-logo-img {
+    height: 30px;
+    width: auto;
+}
+
+.footer-heading {
+    font-size: 0.9rem;
+    color: var(--footer-text);
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.footer-links a {
+    color: var(--footer-text);
+    text-decoration: none;
+    line-height: 1.8;
+}
+
+.footer-links a:hover {
+    color: var(--brand-cream);
+}
+
+/* Responsive adjustments for mobile */
+@media (max-width: 576px) {
+    .gift-heading {
+        font-size: 2.2rem;
+    }
+    .modal-close-btn {
+        top: 8px;
+        right: 12px;
+        color: var(--brand-brown);
+    }
+}
+
+@media (max-width: 767.98px) {
+    .gift-image-wrapper {
+        max-width: 100%;
+        margin: 0 auto;
+    }
+}
