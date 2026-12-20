@@ -1,0 +1,84 @@
+.menu-controls {
+  margin-bottom: 48px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #e1d6c9;
+}
+
+.filter-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.filter-btn {
+  padding: 8px 18px;
+  border: 1px solid #4c3326;
+  border-radius: 20px;
+  background-color: transparent;
+  color: #4c3326;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+  background-color: #4c3326;
+  color: #fffcf5;
+}
+
+.control-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.allergen-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+.allergen-label {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.allergen-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.control-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.control-group label {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.control-group select {
+  padding: 6px 12px;
+  border: 1px solid #d5c6b5;
+  border-radius: 8px;
+  background-color: #fffcf5;
+  color: #4c3326;
+  font-size: 15px;
+}
+
+.menu-count {
+  margin-left: 6px;
+  color: #7a5c4b;
+  font-size: 14px;
+}
