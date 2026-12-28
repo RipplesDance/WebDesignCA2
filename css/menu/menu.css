@@ -1,0 +1,23 @@
+.menu-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 24px 64px;
+}
+
+.menu-intro {
+  max-width: 640px;
+  margin: 0 auto 32px;
+  text-align: center;
+}
+
+.menu-intro h1 {
+  margin-bottom: 12px;
+  font-family: Georgia, serif;
+  font-size: 44px;
+}
+
+.menu-intro p {
+  color: #5c473c;
+  font-size: 17px;
+  line-height: 1.6;
+}

@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en-IE">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Explore Hidden Bean's coffee menu including hot coffee, iced drinks, non-coffee favourites, and freshly roasted beans."
+    />
+    <title>Hidden Bean | Coffee Menu</title>
+    <link href="./css/shared.css" rel="stylesheet" />
+    <link href="./css/nav.css" rel="stylesheet" />
+    <link href="./css/footer.css" rel="stylesheet" />
+    <link href="./css/menu/menu.css" rel="stylesheet" />
+    <link href="./css/menu/filters.css" rel="stylesheet" />
+    <link href="./css/menu/cards.css" rel="stylesheet" />
+    <link href="./css/menu/responsive.css" rel="stylesheet" />
+    <script src="./javascript/menu/menu.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a class="nav-img-container" href="index.html">
+          <img src="./logo.jpg" alt="Hidden Bean home" />
+        </a>
+        <div class="nav-actions">
+          <a href="index.html">Home</a>
+          <a href="menu.html" aria-current="page">Coffee</a>
+          <a href="pages/about.html">About</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="menu-page">
+      <section class="menu-intro">
+        <h1>Our Coffee Menu</h1>
+        <p>
+          Handcrafted coffee, comforting non-coffee favourites, and freshly
+          roasted beans for slow mornings.
+        </p>
+      </section>
+
+      <section class="menu-controls">
+        <div class="filter-buttons">
+          <button type="button" class="filter-btn active" data-filter="all">
+            All
+          </button>
+          <button type="button" class="filter-btn" data-filter="hot-coffee">
+            Hot Coffee
+          </button>
+          <button type="button" class="filter-btn" data-filter="iced-coffee">
+            Iced Coffee
+          </button>
+          <button type="button" class="filter-btn" data-filter="non-coffee">
+            Non-Coffee
+          </button>
+          <button type="button" class="filter-btn" data-filter="coffee-beans">
+            Coffee Beans
+          </button>
+        </div>
+
+        <div class="control-row">
+          <div class="allergen-filters">
+            <span class="allergen-label">Allergen filter:</span>
+            <label class="allergen-toggle" for="exclude-milk">
+              <input type="checkbox" id="exclude-milk" />
+              <span>Exclude Milk</span>
+            </label>
+            <label class="allergen-toggle" for="exclude-oats">
+              <input type="checkbox" id="exclude-oats" />
+              <span>Exclude Oats (Gluten)</span>
+            </label>
+          </div>
+
+          <div class="control-group">
+            <label for="sort-menu">Sort by</label>
+            <select id="sort-menu">
+              <option value="default">Default</option>
+              <option value="price-low">Price: Low to High</option>
+              <option value="price-high">Price: High to Low</option>
+              <option value="name-az">Name: A to Z</option>
+            </select>
+            <span id="menu-count" class="menu-count">12 items</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="menu-section">
+        <h2>Hot Coffee</h2>
+        <div class="product-grid">
+          <article
+            class="product-card"
+            data-order="1"
+            data-category="hot-coffee"
+            data-name="Americano"
+            data-price="3.40"
+            data-allergens="none"
+          >
+            <img src="./res/menu/americano.png" alt="Hot Americano" />
+            <h3>Americano</h3>
+            <p class="product-price">€3.40</p>
+            <p class="product-desc">
+              Smooth double espresso topped with hot water for a rich, clean cup.
+            </p>
+            <p class="product-allergens">Allergens: None</p>
+          </article>
+
+          <article
+            class="product-card"
+            data-order="2"
+            data-category="hot-coffee"
+            data-name="Flat White"
+            data-price="4.00"
+            data-allergens="milk"
+          >
+            <img src="./res/menu/flat-white.png" alt="Flat White" />
+            <h3>Flat White</h3>
+            <p class="product-price">€4.00</p>
+            <p class="product-desc">
+              Double shot of house espresso blended with velvety microfoam milk.
+            </p>
+            <p class="product-allergens">Allergens: Milk</p>
+          </article>
+
+          <article
+            class="product-card"
+            data-order="3"
+            data-category="hot-coffee"
+            data-name="Cappuccino"
+            data-price="4.20"
+            data-allergens="milk"
+          >
+            <img src="./res/menu/cappucino.png" alt="Cappuccino" />
+            <h3>Cappuccino</h3>
+            <p class="product-price">€4.20</p>
+            <p class="product-desc">
+              Classic balance of rich espresso, steamed milk, and airy foam.
+            </p>
+            <p class="product-allergens">Allergens: Milk</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="menu-section">
+        <h2>Iced Coffee</h2>
+        <div class="product-grid">
+          <article
+            class="product-card"
+            data-order="4"
+            data-category="iced-coffee"
+            data-name="Iced Black Americano"
+            data-price="3.90"
+            data-allergens="none"
+          >
+            <img
+              src="./res/menu/iced-black-americano.png"
+              alt="Iced Black Americano"
+            />
+            <h3>Iced Black Americano</h3>
+            <p class="product-price">€3.90</p>
+            <p class="product-desc">
+              Crisp espresso poured over cold water and ice for a refreshing finish.
+            </p>
+            <p class="product-allergens">Allergens: None</p>
+          </article>
+
+          <article
+            class="product-card"
+            data-order="5"
+            data-category="iced-coffee"
+            data-name="Iced Latte"
+            data-price="4.40"
+            data-allergens="milk"
+          >
+            <img src="./res/menu/iced-latte.png" alt="Iced Latte" />
+            <h3>Iced Latte</h3>
+            <p class="product-price">€4.40</p>
+            <p class="product-desc">
+              Double espresso poured over ice and cold milk for a smooth, creamy drink.
+            </p>
+            <p class="product-allergens">Allergens: Milk</p>
+          </article>
+
+          <article
+            class="product-card"
+            data-order="6"
+            data-category="iced-coffee"
+            data-name="Iced Cold Brew"
+            data-price="4.20"
+            data-allergens="none"
+          >
+            <img src="./res/menu/iced-cold-brew.png" alt="Iced Cold Brew" />
+            <h3>Iced Cold Brew</h3>
+            <p class="product-price">€4.20</p>
+            <p class="product-desc">
+              Slow-steeped for 16 hours for natural sweetness and low acidity.
+            </p>
+            <p class="product-allergens">Allergens: None</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="menu-section">
+        <h2>Non-Coffee</h2>
+        <div class="product-grid">
+          <article
+            class="product-card"
+            data-order="7"
+            data-category="non-coffee"
+            data-name="Velvet Hot Chocolate"
+            data-price="4.40"
+            data-allergens="milk"
+          >
+            <img
+              src="./res/menu/velvet-hot-chocolate.png"
+              alt="Velvet Hot Chocolate"
+            />
+            <h3>Velvet Hot Chocolate</h3>
+            <p class="product-price">€4.40</p>
+            <p class="product-desc">
+              Rich Belgian cocoa blended with steamed milk for a cosy, smooth cup.
+            </p>
+            <p class="product-allergens">Allergens: Milk</p>
+          </article>
+
+          <article
+            class="product-card"
+            data-order="8"
+            data-category="non-coffee"
+            data-name="Matcha Oat Latte"
+            data-price="4.80"
+            data-allergens="oats"
+          >
+            <img src="./res/menu/macha-latte.png" alt="Matcha Oat Latte" />
+            <h3>Matcha Oat Latte</h3>
+            <p class="product-price">€4.80</p>
+            <p class="product-desc">
+              Ceremonial grade Japanese matcha whisked with creamy oat drink.
+            </p>
+            <p class="product-allergens">Allergens: Oats (Gluten)</p>
+          </article>
+
+          <article
+            class="product-card"
+            data-order="9"
+            data-category="non-coffee"
+            data-name="Earl Grey Tea"
+            data-price="3.20"
+            data-allergens="none"
+          >
+            <img src="./res/menu/earl-grey-tea.png" alt="Earl Grey Tea" />
+            <h3>Earl Grey Tea</h3>
+            <p class="product-price">€3.20</p>
+            <p class="product-desc">
+              Fragrant loose-leaf black tea infused with bright bergamot citrus.
+            </p>
+            <p class="product-allergens">Allergens: None</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="menu-section">
+        <h2>Coffee Beans</h2>
+        <div class="product-grid">
+          <article
+            class="product-card"
+            data-order="10"
+            data-category="coffee-beans"
+            data-name="Ethiopia Yirgacheffe Light Roast (250g)"
+            data-price="14.50"
+            data-allergens="none"
+          >
+            <img
+              src="./res/menu/ethiopia-bean.png"
+              alt="Ethiopia Yirgacheffe coffee beans"
+            />
+            <h3>Ethiopia Yirgacheffe Light Roast (250g)</h3>
+            <p class="product-price">€14.50</p>
+            <p class="product-desc">
+              Floral and bright light roast with jasmine, peach, and citrus notes.
+            </p>
+            <p class="product-allergens">Allergens: None</p>
+          </article>
+
+          <article
+            class="product-card"
+            data-order="11"
+            data-category="coffee-beans"
+            data-name="Colombia Huila Medium Roast (250g)"
+            data-price="13.50"
+            data-allergens="none"
+          >
+            <img
+              src="./res/menu/colombia-bean.png"
+              alt="Colombia Huila coffee beans"
+            />
+            <h3>Colombia Huila Medium Roast (250g)</h3>
+            <p class="product-price">€13.50</p>
+            <p class="product-desc">
+              Balanced medium roast with notes of sweet caramel, red apple, and cocoa.
+            </p>
+            <p class="product-allergens">Allergens: None</p>
+          </article>
+
+          <article
+            class="product-card"
+            data-order="12"
+            data-category="coffee-beans"
+            data-name="Brazil Santos Dark Roast (250g)"
+            data-price="12.00"
+            data-allergens="none"
+          >
+            <img
+              src="./res/menu/brazil-beans.png"
+              alt="Brazil Santos coffee beans"
+            />
+            <h3>Brazil Santos Dark Roast (250g)</h3>
+            <p class="product-price">€12.00</p>
+            <p class="product-desc">
+              Full-bodied dark roast with toasted hazelnut and dark chocolate notes.
+            </p>
+            <p class="product-allergens">Allergens: None</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-container">
+        <div class="footer-section">
+          <h2>Hidden Bean</h2>
+          <p>Coffee for slow mornings.</p>
+        </div>
+
+        <div class="footer-section">
+          <h2>Quick Links</h2>
+          <a href="index.html">Home</a>
+          <a href="menu.html">Coffee</a>
+        </div>
+
+        <div class="footer-section">
+          <h2>Contact</h2>
+          <a href="contact.html">Contact Us</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
