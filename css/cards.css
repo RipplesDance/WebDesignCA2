@@ -49,26 +49,32 @@ h1, h2 {
 
 /* Stamp card Banner */
 .stamp-section {
-    min-height: 400px;
+    min-height: 300px;
     background: linear-gradient(rgba(38, 24, 15, 0.35), rgba(38, 24, 15, 0.35)),
                 url('../images/coffee-bg.jpg') center/cover no-repeat;
     background-color: var(--brand-brown);
-    padding: 80px 20px;            
+    padding: 60px 20px;            
 }
 
 .stamp-title {
-    font-family: 'Inter', sans-serif;
-    font-size: 1.4rem;
-    font-weight: 600;
-    margin-bottom: 12px;
+    font-family: Georgia, serif;
+    font-size: 46px;
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--brand-cream);
+    margin: 0;
 }
 
 .stamp-subtitle {
-    font-size: 0.95rem;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.6;
     color: var(--brand-cream);
-    opacity: 0.9;
+    opacity: 0.95;
     max-width: none;
-    margin: 0 auto;
+    margin: 15px auto 0;
+    white-space: nowrap;
 }
 
 /* Reserved area for the stamp card design */
@@ -93,8 +99,36 @@ h1, h2 {
     width: 100%;
     height: auto;
     border-radius: 12px;
-    box-shadow: 0 12px 28px rgba(0,0,0,0.35);
+    box-shadow: none;
     display: block;
+}
+
+/* Stamp card frame transition (base stays still, only stamps fade in) */
+.stamp-card-stage {
+    position: relative;
+    width: 100%;
+    max-width: 460px;
+}
+
+.stamp-card-base {
+    position: relative;
+    display: block;
+    cursor: pointer;
+}
+
+.stamp-card-overlay {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    box-shadow: none;
+    pointer-events: none;
+    transition: opacity 0.22s ease;
+}
+
+.stamp-card-overlay.is-visible {
+    opacity: 1;
 }
 
 /* Gift card section */
@@ -116,11 +150,11 @@ h1, h2 {
 
 .gift-image-wrapper {
     width: 100%;
-    max-width: 500px;
-    aspect-ratio: 1/ 1;
+    max-width: 100%;
+    aspect-ratio: 4/ 3;
     margin-left: auto;
     margin-right: 0;
-    background: url('../images/gift-bg.jpg') center/cover no-repeat;
+    background: url('../images/gift-bg.jpeg') center/cover no-repeat;
     border-radius: 0;
     box-shadow: none;
 }
@@ -273,35 +307,6 @@ h1, h2 {
     color: var(--brand-brown);
 }
 
-/* Footer */
-.site-footer {
-    background-color: var(--footer-bg);
-    color: var(--footer-text);
-    font-size: 0.85rem;
-}
-
-.footer-logo-img {
-    height: 30px;
-    width: auto;
-}
-
-.footer-heading {
-    font-size: 0.9rem;
-    color: var(--footer-text);
-    font-weight: 600;
-    margin-bottom: 10px;
-}
-
-.footer-links a {
-    color: var(--footer-text);
-    text-decoration: none;
-    line-height: 1.8;
-}
-
-.footer-links a:hover {
-    color: var(--brand-cream);
-}
-
 /* Responsive adjustments for mobile */
 @media (max-width: 576px) {
     .gift-heading {
@@ -318,5 +323,200 @@ h1, h2 {
     .gift-image-wrapper {
         max-width: 100%;
         margin: 0 auto;
+    }
+}
+
+@media (min-width: 601px) and (max-width: 767px) {
+    .stamp-title {
+        font-size: 38px;
+    }
+
+    .stamp-subtitle {
+        max-width: 430px;
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 600px) {
+    .stamp-section {
+        min-height: 320px;
+        padding: 50px 20px;
+    }
+
+    .stamp-title {
+        font-size: 32px;
+    }
+
+    .stamp-subtitle {
+        max-width: 280px;
+        font-size: 13px;
+    }
+}
+
+/* Match menu.css heading font on cards page */
+.gift-heading,
+.modal-title-serif {
+  font-family: Georgia, serif;
+}
+
+/* Match team footer layout & typography without touching footer.css */
+.site-footer,
+.site-footer * {
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.site-footer {
+    background-color: #4c3326;
+    color: #fffcf5;
+    padding: 40px 20px;
+}
+
+.site-footer .footer-container {
+    display: flex;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 0 auto;
+    gap: 30px;
+}
+
+.site-footer .footer-section {
+    flex: 1;
+    text-align: left;
+}
+
+.site-footer .footer-section h2 {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: normal;
+    margin: 0 0 15px;
+    color: #fffcf5;
+}
+
+.site-footer .footer-section p {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: normal;
+    margin: 0;
+    padding: 0;
+    color: #fffcf5;
+}
+
+.site-footer .footer-section a {
+    display: block;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: normal;
+    margin: 0;
+    padding: 0;
+    color: #fffcf5;
+    text-decoration: none;
+}
+
+.site-footer .footer-section a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+    .site-footer .footer-container {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .site-footer .footer-section {
+        text-align: center;
+    }
+}
+
+/* Match team header/nav layout, height, font & spacing on cards page */
+header nav,
+header nav * {
+    font-family: "Segoe UI", Arial, sans-serif;
+    box-sizing: border-box;
+}
+
+header nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+    padding: 1rem 2rem;
+    background-color: #4c3326;
+    min-height: 0;
+}
+
+header .nav-img-container {
+    position: relative;
+    display: block;
+    flex-shrink: 0;
+    width: 17rem;
+    height: 2.75rem;
+    overflow: hidden;
+    margin: 0;
+    padding: 0;
+}
+
+header .nav-img-container img {
+    position: absolute;
+    top: 50%;
+    left: -25%;
+    width: 150%;
+    max-width: none;
+    height: auto;
+    transform: translateY(-50%);
+    display: block;
+}
+
+header .nav-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    margin: 0;
+    padding: 0;
+}
+
+header .nav-actions a {
+    display: block;
+    padding: 0.5rem 0;
+    margin: 0;
+    color: #fffcf5;
+    font-size: 1.375rem;
+    font-weight: 400;
+    line-height: normal;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+header .nav-actions a:hover {
+    text-decoration: underline;
+    color: #fffcf5;
+}
+
+@media screen and (max-width: 1100px) {
+    header .nav-img-container {
+        width: 208px;
+    }
+
+    header .nav-actions a {
+        font-size: 19px;
+    }
+}
+
+@media screen and (max-width: 671px) {
+    header nav {
+        flex-wrap: wrap;
+    }
+
+    header .nav-img-container {
+        width: 172px;
+    }
+
+    header .nav-actions {
+        width: 100%;
+        gap: 6px 18px;
+    }
+
+    header .nav-actions a {
+        font-size: 18px;
     }
 }
