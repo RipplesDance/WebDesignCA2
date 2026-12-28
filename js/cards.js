@@ -273,3 +273,137 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 });
+
+// Stamp card step-by-step image animation (loops ~2s after step 10)
+document.addEventListener('DOMContentLoaded', function () {
+    const baseImg = document.getElementById('stampCardBase');
+    const overlayImg = document.getElementById('stampCardOverlay');
+    if (!baseImg || !overlayImg) return;
+
+    const totalSteps = 10; // stamp-0.png ~ stamp-10.png
+    const loopDelayMs = 2000;
+    const frames = [];
+    for (let i = 0; i <= totalSteps; i++) {
+        frames.push('images/stamp-' + i + '.png');
+    }
+
+    // Preload all frames before playing
+    const preloadPromises = frames.map(function (src) {
+        return new Promise(function (resolve) {
+            const img = new Image();
+            img.onload = resolve;
+            img.onerror = resolve;
+            img.src = src;
+        });
+    });
+
+    let currentStep = 0;
+    let isPlaying = false;
+    let isVisible = false;
+    let loopTimer = null;
+    let queue = Promise.resolve();
+
+    function wait(ms) {
+        return new Promise(function (resolve) {
+            setTimeout(resolve, ms);
+        });
+    }
+
+    function clearLoopTimer() {
+        if (loopTimer !== null) {
+            clearTimeout(loopTimer);
+            loopTimer = null;
+        }
+    }
+
+    function runStep(targetStep, instant) {
+        const clamped = Math.max(0, Math.min(totalSteps, targetStep));
+
+        queue = queue.then(async function () {
+            if (instant) {
+                overlayImg.style.transition = 'none';
+                overlayImg.classList.remove('is-visible');
+                baseImg.src = frames[clamped];
+                overlayImg.src = frames[clamped];
+                currentStep = clamped;
+                await wait(30);
+                overlayImg.style.transition = '';
+                return;
+            }
+
+            if (clamped === currentStep) return;
+
+            overlayImg.style.transition = 'none';
+            overlayImg.classList.remove('is-visible');
+            overlayImg.src = frames[clamped];
+
+            if (overlayImg.decode) {
+                try {
+                    await overlayImg.decode();
+                } catch (_) {
+                    // Fallback if decode is not supported or fails
+                }
+            }
+
+            await new Promise(function (resolve) {
+                requestAnimationFrame(function () {
+                    overlayImg.style.transition = 'opacity 0.18s ease';
+                    overlayImg.classList.add('is-visible');
+                    setTimeout(resolve, 190);
+                });
+            });
+
+            // Commit final frame to base so step 10 stays visible during pause
+            baseImg.src = frames[clamped];
+            overlayImg.style.transition = 'none';
+            overlayImg.classList.remove('is-visible');
+            currentStep = clamped;
+
+            await wait(140);
+        });
+
+        return queue;
+    }
+
+    async function playCycle() {
+        if (isPlaying) return;
+        isPlaying = true;
+
+        await Promise.all(preloadPromises);
+        await runStep(0, true);
+
+        for (let i = 1; i <= totalSteps; i++) {
+            await runStep(i, false);
+        }
+
+        isPlaying = false;
+
+        if (isVisible) {
+            clearLoopTimer();
+            loopTimer = setTimeout(function () {
+                if (isVisible) {
+                    playCycle();
+                }
+            }, loopDelayMs);
+        }
+    }
+
+    const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+            isVisible = entry.isIntersecting;
+            if (isVisible) {
+                playCycle();
+            } else {
+                clearLoopTimer();
+            }
+        });
+    }, { threshold: 0.4 });
+
+    observer.observe(baseImg);
+
+    baseImg.addEventListener('click', function () {
+        clearLoopTimer();
+        const nextStep = currentStep >= totalSteps ? 0 : currentStep + 1;
+        runStep(nextStep, nextStep === 0);
+    });
+});
