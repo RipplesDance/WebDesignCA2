@@ -1,8 +1,8 @@
-// Web Design CA1
-// Project Title: Emerald Escapes
+// Web Design CA2
+// Project Title: Hidden Bean (Group Project)
 // Student Name: Jihye Kim
 // Student Number: 26105110
-// Due Date: 8 November 2026, 23:55
+// Due Date: 5 January 2027, 23:55
 
 
 // Country calling codes for the Contact form (works offline).

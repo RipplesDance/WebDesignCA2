@@ -1,10 +1,8 @@
-/*
-    Web Design CA2
-    Project Title: Hidden bean(Group Project)
-    Student Name: Jihye Kim
-    Student Number: 26105110
-    Due Date: 5 January 2027, 23:55
-*/
+// Web Design CA2
+// Project Title: Hidden Bean (Group Project)
+// Student Name: Jihye Kim
+// Student Number: 26105110
+// Due Date: 5 January 2027, 23:55
 
 document.addEventListener('DOMContentLoaded', function () {
     // Default amount
@@ -137,7 +135,7 @@ document.addEventListener('DOMContentLoaded', function () {
             }
 
             if (!friendEmail) {
-                setError('friendEmailError', 'Please enter your friends email address.');
+                setError('friendEmailError', "Please enter your friend's email address.");
                 valid = false;
             } else if (!emailRegex.test(friendEmail)) {
                 setError('friendEmailError', 'Please enter a valid email address.');
@@ -280,22 +278,27 @@ document.addEventListener('DOMContentLoaded', function () {
     const overlayImg = document.getElementById('stampCardOverlay');
     if (!baseImg || !overlayImg) return;
 
-    const totalSteps = 10; // stamp-0.png ~ stamp-10.png
+    const totalSteps = 10; 
+    const isTabletViewport = window.matchMedia('(max-width: 1024px)');
     const loopDelayMs = 2000;
     const frames = [];
     for (let i = 0; i <= totalSteps; i++) {
         frames.push('images/stamp-' + i + '.png');
     }
 
-    // Preload all frames before playing
-    const preloadPromises = frames.map(function (src) {
+// Keep decoded images in memory so tablets do not drop them mid-cycle
+const decodedCache = [];
+const readyPromise = Promise.all(
+    frames.map(function (src) {
         return new Promise(function (resolve) {
             const img = new Image();
             img.onload = resolve;
             img.onerror = resolve;
             img.src = src;
+            decodedCache.push(img);
         });
-    });
+    })
+);
 
     let currentStep = 0;
     let isPlaying = false;
@@ -316,60 +319,68 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     }
 
-    function runStep(targetStep, instant) {
-        const clamped = Math.max(0, Math.min(totalSteps, targetStep));
+    function setInstant(step) {
+        const clamped = Math.max(0, Math.min(totalSteps, step));
+        overlayImg.style.transition = 'none';
+        overlayImg.classList.remove('is-visible');
+        baseImg.src = frames[clamped];
+        if (!isTabletViewport.matches) {
+            overlayImg.src = frames[clamped];
+        }
+        currentStep = clamped;
+    }
 
-        queue = queue.then(async function () {
-            if (instant) {
-                overlayImg.style.transition = 'none';
-                overlayImg.classList.remove('is-visible');
-                baseImg.src = frames[clamped];
-                overlayImg.src = frames[clamped];
-                currentStep = clamped;
-                await wait(30);
-                overlayImg.style.transition = '';
+    function runStep(targetStep, instant) {
+    const clamped = Math.max(0, Math.min(totalSteps, targetStep));
+
+    queue = queue.then(async function () {
+        await readyPromise;
+
+        if (instant || isTabletViewport.matches) {
+                setInstant(clamped);
+                await wait(instant ? 30 : 320);
                 return;
             }
 
-            if (clamped === currentStep) return;
+        if (clamped === currentStep) return;
 
-            overlayImg.style.transition = 'none';
-            overlayImg.classList.remove('is-visible');
-            overlayImg.src = frames[clamped];
+        overlayImg.style.transition = 'none';
+        overlayImg.classList.remove('is-visible');
+        overlayImg.src = frames[clamped];
 
-            if (overlayImg.decode) {
-                try {
-                    await overlayImg.decode();
-                } catch (_) {
-                    // Fallback if decode is not supported or fails
-                }
-            }
-
-            await new Promise(function (resolve) {
+        await new Promise(function (resolve) {
+            requestAnimationFrame(function () {
                 requestAnimationFrame(function () {
-                    overlayImg.style.transition = 'opacity 0.18s ease';
+                    overlayImg.style.transition = 'opacity 0.22s ease';
                     overlayImg.classList.add('is-visible');
-                    setTimeout(resolve, 190);
+                    resolve();
                 });
             });
-
-            // Commit final frame to base so step 10 stays visible during pause
-            baseImg.src = frames[clamped];
-            overlayImg.style.transition = 'none';
-            overlayImg.classList.remove('is-visible');
-            currentStep = clamped;
-
-            await wait(140);
         });
 
-        return queue;
-    }
+        await wait(240);
+
+        baseImg.src = frames[clamped];
+        await new Promise(function (resolve) {
+            requestAnimationFrame(function () {
+                overlayImg.style.transition = 'none';
+                overlayImg.classList.remove('is-visible');
+                currentStep = clamped;
+                resolve();
+            });
+        });
+
+        await wait(120);
+    });
+
+    return queue;
+}
 
     async function playCycle() {
         if (isPlaying) return;
         isPlaying = true;
 
-        await Promise.all(preloadPromises);
+        await readyPromise;
         await runStep(0, true);
 
         for (let i = 1; i <= totalSteps; i++) {

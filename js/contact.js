@@ -73,6 +73,7 @@ document.addEventListener("DOMContentLoaded", function () {
             messageIntro.hidden = true;
             messageIntro.textContent = "";
             templateRows.hidden = true;
+            message.value = "";
             message.hidden = false;
             return;
         }
@@ -80,6 +81,7 @@ document.addEventListener("DOMContentLoaded", function () {
         messageIntro.textContent = introText;
         messageIntro.hidden = false;
         templateRows.hidden = false;
+        message.value = "";
         message.hidden = true;
 
         labels.forEach(function (labelText, idx) {
@@ -157,9 +159,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
     //Update template rows when enquiry type changes
     queryType.addEventListener("change", function () {
+        message.value = "";
         renderMessageTemplate(queryType.value);
         clearError(message, "messageError");
         messageBox.classList.remove("isInvalid");
+        formStatus.textContent = "";
     });
 
     //Validate contact form
