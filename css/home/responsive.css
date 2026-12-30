@@ -34,7 +34,11 @@
   }
 
   .coffee-img {
-    background-position: center 65%;
+    background-position: center right 30%;
+  }
+
+  .contact-img {
+    background-position: right 80%;
   }
 
   .hero {

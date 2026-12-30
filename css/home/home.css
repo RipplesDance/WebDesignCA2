@@ -29,7 +29,7 @@
 
 .coffee-img {
   background-image: url("../../res/index/hero-home.jpg");
-  background-position: center 72%;
+  background-position: center;
 }
 
 .about-img {
