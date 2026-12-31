@@ -283,7 +283,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const loopDelayMs = 2000;
     const frames = [];
     for (let i = 0; i <= totalSteps; i++) {
-        frames.push('images/stamp-' + i + '.png');
+        frames.push('../images/stamp-' + i + '.png');
     }
 
 // Keep decoded images in memory so tablets do not drop them mid-cycle

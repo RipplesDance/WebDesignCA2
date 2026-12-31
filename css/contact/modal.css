@@ -1,0 +1,150 @@
+/*
+    Web Design CA2
+    Project Title: Hidden Bean (Group Project)
+    Student Name: Jihye Kim
+    Student Number: 26105110
+    Due Date: 5 January 2027, 23:55
+*/
+
+/* Inline locked template rows */
+.messageBox {
+    background-color: #ffffff;
+    border: 1px solid #d6c8bc;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.messageBox:focus-within {
+    border-color: #4c3326;
+}
+
+.messageBox.isInvalid {
+    border-color: #d93025;
+}
+
+.messageIntro {
+    padding: 16px 20px 8px;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #9c8c82;
+    user-select: none;
+}
+
+.templateRows {
+    padding: 4px 20px 18px;
+}
+
+.templateRow {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 7px 0;
+    border-bottom: 1px dashed #ebe2d9;
+}
+
+.templateRow:last-child {
+    border-bottom: none;
+}
+
+.templateLabel {
+    flex-shrink: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 14px;
+    color: #8a7b72;
+    user-select: none;
+}
+
+.templateInput {
+    flex: 1;
+    min-width: 120px;
+    border: none;
+    background: transparent;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 14px;
+    color: #4c3326;
+    padding: 0;
+}
+
+.templateInput:focus {
+    outline: none;
+}
+
+.messageBox > textarea {
+    display: block;
+    width: 100%;
+    min-height: 200px;
+    padding: 16px 20px 20px;
+    border: none;
+    background-color: transparent;
+    color: #8a7b72;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    resize: vertical;
+}
+
+.messageBox > textarea::placeholder {
+    color: #9c8c82;
+}
+
+.messageBox > textarea:focus {
+    outline: none;
+}
+
+/* Success popup modal */
+.modalOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(38, 24, 15, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 1000;
+}
+
+.modalOverlay[hidden] {
+    display: none;
+}
+
+.modalBox {
+    position: relative;
+    background-color: #fffcf5;
+    color: #4c3326;
+    max-width: 460px;
+    width: 100%;
+    padding: 45px 35px 40px;
+    border-radius: 6px;
+    text-align: center;
+}
+
+.modalBox h2 {
+    font-family: Georgia, serif;
+    font-size: 26px;
+    font-weight: 400;
+    margin: 0 0 15px;
+    color: #4c3326;
+}
+
+.modalBox p {
+    font-size: 14px;
+    line-height: 1.65;
+    margin: 0 0 28px;
+    color: #4c3326;
+}
+
+.modalCloseBtn {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    background: none;
+    border: none;
+    font-size: 26px;
+    line-height: 1;
+    color: #4c3326;
+    cursor: pointer;
+}

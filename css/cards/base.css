@@ -1,0 +1,292 @@
+/*
+    Web Design CA2
+    Project Title: Hidden bean(Group Project)
+    Student Name: Jihye Kim
+    Student Number: 26105110
+    Due Date: 5 January 2027, 23:55
+*/
+
+/* Brand color palette */
+:root {
+    --brand-brown: #4C3326;
+    --brand-brown-dark: #38241A;
+    --brand-cream: #FFFCF5;
+    --brand-blue: #2568B9;
+    --footer-bg: #313131;
+    --footer-text:#6E6E6E;
+}
+
+/* Global typography & colors */
+body {
+    font-family: 'Inter', sans-serif;
+    color: var(--brand-brown);
+    background-color: var(--brand-cream);
+}
+
+h1, h2 {
+    font-family: 'Playfair Display', serif;
+}
+
+/* Stamp card Banner */
+.stamp-section {
+    min-height: 300px;
+    background: linear-gradient(rgba(38, 24, 15, 0.35), rgba(38, 24, 15, 0.35)),
+                url('../../images/coffee-bg.jpg') center/cover no-repeat;
+    background-color: var(--brand-brown);
+    padding: 60px 20px;  
+    margin-bottom: 50px;          
+}
+
+.stamp-title {
+    font-family: Georgia, serif;
+    font-size: 46px;
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--brand-cream);
+    margin: 0;
+}
+
+.stamp-subtitle {
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.6;
+    color: var(--brand-cream);
+    opacity: 0.95;
+    max-width: none;
+    margin: 15px auto 0;
+    white-space: nowrap;
+}
+
+/* Stamp card section */
+.stamp-card-wrapper {
+    max-width: 460px;
+}
+
+.stamp-card-img {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: none;
+    display: block;
+}
+
+/* Reduce flicker during stamp image transitions on tablets */
+.stamp-card-base,
+.stamp-card-overlay {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    transform: translateZ(0);
+}
+
+/* Stamp card frame transition (base stays still, only stamps fade in) */
+.stamp-card-stage {
+    position: relative;
+    width: 100%;
+    max-width: 460px;
+}
+
+.stamp-card-base {
+    position: relative;
+    display: block;
+    cursor: pointer;
+}
+
+.stamp-card-overlay {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    box-shadow: none;
+    pointer-events: none;
+    transition: opacity 0.22s ease;
+}
+
+.stamp-card-overlay.is-visible {
+    opacity: 1;
+}
+
+/* Gift card section */
+.gift-section {
+    background-color: var(--brand-cream);
+    margin-bottom: 50px;
+}
+
+.gift-heading {
+    font-size: 3rem;
+    color: var(--brand-brown);
+    font-weight: 400;
+}
+
+.gift-description {
+    font-size: 0.95rem;
+    line-height: 1.75;
+    color: var(--brand-brown);
+}
+
+.gift-image-wrapper {
+    width: 100%;
+    max-width: 100%;
+    aspect-ratio: 4/ 3;
+    margin-left: auto;
+    margin-right: 0;
+    background: url('../../images/gift-bg.jpeg') center/cover no-repeat;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+/* Custom brand button (Overrides Bootstrap default buttons) */
+.btn-brand {
+    background-color: var(--brand-brown);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 4px;
+    padding: 12px 48px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: background-color 0.2s ease;
+}
+
+.btn-brand:hover {
+    background-color: var(--brand-brown-dark);
+    color: #FFFFFF;
+}
+
+/* Match menu.css heading font on cards page */
+.gift-heading,
+.modal-title-serif {
+  font-family: Georgia, serif;
+}
+
+/* Match team footer layout & typography without touching footer.css */
+.site-footer,
+.site-footer * {
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.site-footer {
+    background-color: #4c3326;
+    color: #fffcf5;
+    padding: 40px 20px;
+}
+
+.site-footer .footer-container {
+    display: flex;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 0 auto;
+    gap: 30px;
+}
+
+.site-footer .footer-section {
+    flex: 1;
+    text-align: left;
+}
+
+.site-footer .footer-section h2 {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: normal;
+    margin: 0 0 15px;
+    color: #fffcf5;
+}
+
+.site-footer .footer-section p {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: normal;
+    margin: 0;
+    padding: 0;
+    color: #fffcf5;
+}
+
+.site-footer .footer-section a {
+    display: block;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: normal;
+    margin: 0;
+    padding: 0;
+    color: #fffcf5;
+    text-decoration: none;
+}
+
+.site-footer .footer-section a:hover {
+    text-decoration: underline;
+}
+
+/* Match team header/nav layout, height, font & spacing on cards page */
+header nav,
+header nav * {
+    font-family: "Segoe UI", Arial, sans-serif;
+    box-sizing: border-box;
+}
+
+header nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+    padding: 1rem 2rem;
+    background-color: #4c3326;
+    min-height: 0;
+}
+
+header .nav-img-container {
+    position: relative;
+    display: block;
+    flex-shrink: 0;
+    width: 17rem;
+    height: 2.75rem;
+    overflow: hidden;
+    margin: 0;
+    padding: 0;
+}
+
+header .nav-img-container img {
+    position: absolute;
+    top: 50%;
+    left: -25%;
+    width: 150%;
+    max-width: none;
+    height: auto;
+    transform: translateY(-50%);
+    display: block;
+}
+
+header .nav-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    margin: 0;
+    padding: 0;
+}
+
+header .nav-actions a {
+    display: block;
+    padding: 0.5rem 0;
+    margin: 0;
+    color: #fffcf5;
+    font-size: 1.375rem;
+    font-weight: 400;
+    line-height: normal;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+header .nav-actions a:hover {
+    text-decoration: underline;
+    color: #fffcf5;
+}
+
+/* Default (desktop): hide line break and keep on one line */
+.tablet-break {
+    display: none;
+}
+
+html, body {
+    overflow-x: hidden;
+    max-width: 100%;
+}

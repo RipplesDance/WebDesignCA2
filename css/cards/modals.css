@@ -1,0 +1,154 @@
+/*
+    Web Design CA2
+    Project Title: Hidden bean(Group Project)
+    Student Name: Jihye Kim
+    Student Number: 26105110
+    Due Date: 5 January 2027, 23:55
+*/
+
+/* Custom modal styling */
+.custom-modal-box {
+    background-color: var(--brand-cream);
+    border: none;
+    border-radius: 2px;
+    position: relative;
+}
+
+.modal-close-btn {
+    position: absolute;
+    top: 16px;
+    right: 20px;
+    z-index: 10;
+    background: none;
+    border: none;
+    color: var(--brand-brown);
+    font-size: 1.8rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.modal-title-serif {
+    font-size: 2rem;
+    color: var(--brand-brown);
+    margin-bottom: 4px;
+}
+
+.required-note {
+    font-size: 0.75rem;
+    color: var(--brand-brown);
+    opacity: 0.75;
+}
+
+/* Payment modal fixed height & inner scroll */
+.payment-modal-dialog .modal-content {
+    height: 100%;
+}
+
+.payment-modal-body {
+    overflow-y: auto;
+    height: 100%;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(76, 51, 38, 0.35) transparent;
+}
+
+.field-label {
+    font-size: 0.85rem;
+    color: var(--brand-brown);
+    margin-bottom: 4px;
+}
+
+/* Amount selection buttons (€10, €40, €80, €100) */
+.amount-btn {
+    flex: 1;
+    background-color: transparent;
+    border: 1px solid var(--brand-brown);
+    border-radius: 4px;
+    padding: 8px 0;
+    font-size: 0.85rem;
+    color: var(--brand-brown);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.amount-btn:hover,
+.amount-btn.active {
+    background-color: var(--brand-brown);
+    color: #FFFFFF;
+}
+
+/* Underline inputs (Customising Bootstrap .form-control) */
+.underline-input {
+    background-color: transparent;
+    border: none;
+    border-bottom: 1px solid var(--brand-brown);
+    border-radius: 0;
+    padding: 6px 2px;
+    font-size: 0.9rem;
+    color: var(--brand-brown);
+}
+
+.underline-input:focus {
+    background-color: transparent;
+    box-shadow: none;
+    border-bottom: 2px solid var(--brand-brown);
+}
+
+/* Boxed select & textarea */
+.boxed-select,
+.boxed-textarea {
+    background-color: transparent;
+    border: 1px solid var(--brand-brown);
+    border-radius: 4px;
+    font-size: 0.85rem;
+    color: var(--brand-brown);
+}
+
+.boxed-select:focus,
+.boxed-textarea:focus {
+    background-color: transparent;
+    box-shadow: none;
+    border-color: var(--brand-blue);
+}
+
+/* Validation error & character counter */
+.error-text {
+    display: block;
+    color: #D9534F;
+    font-size: 0.75rem;
+    margin-top: 4px;
+    min-height: 16px;
+}
+
+.char-counter {
+    color: #D9534F;
+    font-size: 0.75rem;
+}
+
+.total-price-text {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--brand-brown);
+}
+
+/* Bootstrap modal backdrop: keep dark overlay covering full viewport height */
+.modal-backdrop.show {
+    opacity: 0.55;
+    height: 100dvh;
+}
+
+/* Modal scroll container: prevent clipping on portrait tablets and short screens */
+.modal {
+    overflow-y: auto;
+}
+
+/* Modal dialog box: keep margins inside viewport */
+.modal-dialog {
+    margin: 1.25rem auto;
+    max-height: calc(100dvh - 2.5rem);
+}
+
+/* Custom modal surface: scroll inside long payment/eGift forms */
+.custom-modal-box {
+    max-height: calc(100dvh - 2.5rem);
+    overflow-y: auto;
+}

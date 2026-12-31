@@ -1,0 +1,146 @@
+/*
+    Web Design CA2
+    Project Title: Hidden Bean (Group Project)
+    Student Name: Jihye Kim
+    Student Number: 26105110
+    Due Date: 5 January 2027, 23:55
+*/
+
+@media (max-width: 600px) {
+    .templateRow {
+        flex-wrap: wrap;
+        gap: 4px;
+    }
+
+    .templateInput {
+        width: 100%;
+    }
+}
+
+/* -----------------------------------
+    Responsive design - Small Tablet
+-------------------------------------*/
+
+@media (min-width: 601px) and (max-width: 767px) {
+
+    .contactHeroContent h1 {
+        font-size: 38px;
+    }
+
+    .contactHeroContent p {
+        max-width: 430px;
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+}
+
+/* -----------------------------------
+       Responsive design - mobile
+-------------------------------------*/
+
+@media(max-width: 600px) {
+
+    .contactHero {
+        min-height: 320px;
+    }
+
+    .contactHeroContent {
+        padding: 50px 20px;
+    }
+
+    .contactHeroContent h1 {
+        font-size: 32px;
+    }
+
+    .contactHeroContent p {
+        max-width: 280px;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    .contactSection {
+        position: relative;
+        padding: 50px 20px 80px;
+    }
+
+    .contactSection h2 {
+        font-size: 24px;
+        margin-bottom: 65px;
+    }
+
+    #contactForm {
+        position: static;
+    }
+
+    .nameFields .inputGroup:last-child {
+        position: static;
+    }
+
+    .requiredNote {
+        position: absolute;
+        top: 90px;
+        left: 50%;
+        right: auto;
+        bottom: auto;
+
+        width: max-content;
+        max-width: calc(100% - 40px);
+        transform: translateX(-50%);
+
+        margin: 0;
+        font-size: 11px;
+        text-align: center;
+        white-space: normal;
+    }
+
+    .nameFields {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        margin-bottom: 15px;
+    }
+
+    .contactFields {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .inputGroup > input,
+    .inputGroup > select {
+        height: 52px;
+        padding-left: 15px;
+        font-size: 16px;
+    }
+
+    .phoneFields {
+        height: 52px;
+    }
+
+    .phoneFields select {
+        width: 45%;
+        padding-left: 10px;
+        font-size: 16px;
+    }
+
+    .phoneFields input {
+        font-size: 16px;
+        padding: 0 10px;
+    }
+
+    .inputGroup > textarea {
+        font-size: 16px;
+    }
+}
+
+/* Extra small mobile - 340px and below */
+@media (max-width: 340px) {
+
+    .contactSection h2 {
+        font-size: 22px;
+        margin-bottom: 85px;
+    }
+
+    .requiredNote {
+        top: 90px;
+    }
+}
