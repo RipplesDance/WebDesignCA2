@@ -954,6 +954,7 @@ document.addEventListener("DOMContentLoaded", function () {
         option.value = code;
         option.textContent = name + " (" + code + ")";
         option.selected = name === "Ireland";
+        option.defaultSelected = name === "Ireland";
         countryCodeSelect.appendChild(option);
     });
 });
